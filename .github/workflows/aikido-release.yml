@@ -1,0 +1,13 @@
+name: Aikido Release Gated Scan
+on:
+  push:
+    branches: [master]
+jobs:
+  aikido-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '22'
+      - run: npm install --global @aikidosec/ci-api-client
+      - run: aikido-api-client scan-release ${{ github.event.repository.name }} $GITHUB_SHA --apikey ${{ secrets.AIKIDO_CLIENT_API_KEY }} --fail-on-sast-scan --fail-on-iac-scan --fail-on-secrets-scan
